@@ -1,5 +1,6 @@
 """End-to-end checks over the real fixture data."""
 
+from decimal import Decimal
 from pathlib import Path
 
 from pipeline import ingest, load, report, transform
@@ -39,3 +40,9 @@ def test_daily_revenue_covers_the_whole_month(tmp_path):
     _, _, _, conn = run(tmp_path)
     days = report.daily_revenue(conn, "S-014")
     assert len(days) == 31
+
+
+def test_s014_august_total_matches_finance(tmp_path):
+    # BUG-REPORT.md: Finance's figure, reconciled against till receipts.
+    _, _, _, conn = run(tmp_path)
+    assert report.store_total(conn, "S-014") == Decimal("56232.09")
