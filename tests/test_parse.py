@@ -37,3 +37,8 @@ def test_parses_european_date():
 def test_blank_quantity_defaults_to_one():
     assert parse_quantity("") == 1
     assert parse_quantity("3") == 3
+
+
+def test_parses_thousands_separator_from_partner_export():
+    # The partner exporter groups thousands with a no-break space (U+00A0).
+    assert parse_amount("1 321,49") == Decimal("1321.49")
