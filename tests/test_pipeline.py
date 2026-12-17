@@ -45,4 +45,4 @@ def test_daily_revenue_covers_the_whole_month(tmp_path):
 def test_s014_august_total_matches_finance(tmp_path):
     # BUG-REPORT.md: Finance's figure, reconciled against till receipts.
     _, _, _, conn = run(tmp_path)
-    assert report.store_total(conn, "S-014") == Decimal("56232.09")
+    assert report.store_total(conn, "S-014") == Decimal("56232.09") # != 50043.47
